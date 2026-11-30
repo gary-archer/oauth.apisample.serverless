@@ -36,18 +36,18 @@ describe('Load Test', () => {
     /*
      * Start a mock authorization server during tests
      */
-    before( async () => {
+    before(async () => {
         await authorizationServer.start();
     });
 
     /*
      * Free resources when all tests have completed
      */
-    after( async () => {
+    after(() => {
         authorizationServer.stop();
     });
 
-    it ('Makes a volume of requests with the expected error count', async () => {
+    it('Makes a volume of requests with the expected error count', async () => {
 
         // Get some access tokens to send to the API
         const startMessage = `Load test session ${delegationId} starting at ${new Date().toISOString()}\n`;
@@ -245,7 +245,7 @@ describe('Load Test', () => {
     function processMetrics(response: ApiResponse): string {
 
         let errorCode = '';
-        let errorId   = '';
+        let errorId = '';
 
         if (response.statusCode >= 400 && response.body.code) {
             errorCode = response.body.code;

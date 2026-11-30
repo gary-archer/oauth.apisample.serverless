@@ -10,7 +10,7 @@
   },
   "scripts": {
     "login": "sls login",
-    "lint": "eslint .",
+    "lint": "oxlint . && dprint check **/*.ts",
     "start": "rm -rf dist && tsx tools/start.ts",
     "build": "rm -rf dist && NODE_OPTIONS='--import tsx' npx rollup --config build/rollup.config.ts",
     "testsetup": "./testsetup.sh",
@@ -27,18 +27,19 @@
     "reflect-metadata": "^0.2.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/aws-lambda": "^8.10.163",
     "@types/node": "^26.6.6",
-    "eslint": "^10.15.0",
+    "dprint": "^0.65.0",
+    "oxlint": "^1.96.0",
     "serverless": "^4.42.0",
     "serverless-offline": "^14.8.2",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "dprint": true,
+    "esbuild": true,
+    "serverless": true
   },
   "workspaces": [
     "build",

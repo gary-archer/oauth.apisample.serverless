@@ -29,20 +29,18 @@ export class CompanyRepository {
     /*
      * Return the list of companies from a hard coded data file
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
     public async getCompanyList(): Promise<Company[]> {
 
-        using breakdown = this.logEntry.createPerformanceBreakdown('selectCompanyListData');
+         this.logEntry.createPerformanceBreakdown('selectCompanyListData');
         return this.jsonReader.readData<Company[]>('data/companyList.json');
     }
 
     /*
      * Return transactions for a company given its id
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
     public async getCompanyTransactions(companyId: number): Promise<CompanyTransactions | null> {
 
-        using breakdown = this.logEntry.createPerformanceBreakdown('selectCompanyTransactionsData');
+        using _breakdown = this.logEntry.createPerformanceBreakdown('selectCompanyTransactionsData');
 
         // Read companies and find that supplied
         const companyList = await this.jsonReader.readData<Company[]>('data/companyList.json');

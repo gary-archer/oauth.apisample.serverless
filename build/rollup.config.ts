@@ -13,6 +13,8 @@ const outputFolder = 'dist';
 
 // Export a rollup configuration for each lambda file
 const lambdaFilenames = fs.readdirSync('./src/lambda');
+
+// dprint-ignore
 export default lambdaFilenames.map((filename: string) => {
 
     const options: RollupOptions = {
@@ -60,7 +62,7 @@ export default lambdaFilenames.map((filename: string) => {
             }),
 
             // Minimize release bundles
-            ...(isDevelopment ? [] : [ terser() ]),
+            ...(isDevelopment ? [] : [terser()]),
         ],
     };
 

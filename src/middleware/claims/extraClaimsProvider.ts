@@ -21,8 +21,7 @@ export class ExtraClaimsProvider {
     /*
      * Get additional claims from the API's own data
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
-    public async lookupExtraClaims(jwtClaims: JWTPayload, event: APIGatewayProxyExtendedEvent): Promise<any> {
+    public async lookupExtraClaims(jwtClaims: JWTPayload, _event: APIGatewayProxyExtendedEvent): Promise<any> {
 
         const managerId = ClaimsReader.getStringClaim(jwtClaims, CustomClaimNames.managerId);
         return this.userRepository.getUserInfoForManagerId(managerId);

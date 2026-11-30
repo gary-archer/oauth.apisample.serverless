@@ -33,10 +33,9 @@ export class AccessTokenValidator {
     /*
      * Do the work of performing token validation via the injected class
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
     public async execute(accessToken: string): Promise<JWTPayload> {
 
-        using breakdown = this.logEntry.createPerformanceBreakdown('tokenValidator');
+        using _breakdown = this.logEntry.createPerformanceBreakdown('tokenValidator');
 
         const options = {
             algorithms: [this.configuration.algorithm],

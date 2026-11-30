@@ -25,7 +25,7 @@ const server = spawn(
     {
         stdio: ['ignore', 'pipe', 'pipe'],
         shell: process.platform === 'win32',
-    }
+    },
 );
 
 /*
@@ -61,7 +61,7 @@ const rollup = spawn(
             ...process.env,
             NODE_OPTIONS: '--import tsx',
         },
-    }
+    },
 );
 
 /*
