@@ -1,9 +1,9 @@
 import {inject, injectable} from 'inversify';
 import {INTERFACES} from '../../dependencies/interfaces';
-import {LogEntry} from '../../middleware/logging/logEntry';
+import type {LogEntry} from '../../middleware/logging/logEntry';
 import {JsonFileReader} from '../../utilities/jsonFileReader';
-import {Company} from '../entities/company';
-import {CompanyTransactions} from '../entities/companyTransactions';
+import type {Company} from '../entities/company';
+import type {CompanyTransactions} from '../entities/companyTransactions';
 
 /*
  * A repository for getting data about companies

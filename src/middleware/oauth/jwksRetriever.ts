@@ -1,6 +1,6 @@
 import {inject, injectable} from 'inversify';
-import {createRemoteJWKSet, JWTVerifyGetKey, RemoteJWKSetOptions} from 'jose';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration';
+import {createRemoteJWKSet, type JWTVerifyGetKey, type RemoteJWKSetOptions} from 'jose';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration';
 import {INTERFACES} from '../../dependencies/interfaces';
 
 /*

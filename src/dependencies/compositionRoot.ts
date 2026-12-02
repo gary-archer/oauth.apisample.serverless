@@ -1,6 +1,6 @@
 import {Container} from 'inversify';
-import {Configuration} from '../configuration/configuration';
-import {OAuthConfiguration} from '../configuration/oauthConfiguration';
+import type {Configuration} from '../configuration/configuration';
+import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
 import {INTERFACES} from '../dependencies/interfaces';
 import {CompanyRepository} from '../logic/repositories/companyRepository';
 import {CompanyService} from '../logic/services/companyService';

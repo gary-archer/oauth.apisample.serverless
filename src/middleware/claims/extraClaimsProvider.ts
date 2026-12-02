@@ -1,7 +1,7 @@
 import {inject, injectable} from 'inversify';
-import {JWTPayload} from 'jose';
+import type {JWTPayload} from 'jose';
 import {UserRepository} from '../../logic/repositories/userRepository';
-import {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {ClaimsReader} from './claimsReader';
 import {CustomClaimNames} from './customClaimNames';
 import {ExtraClaims} from './extraClaims';

@@ -1,7 +1,7 @@
 import middy from '@middy/core';
-import {APIGatewayProxyResult} from 'aws-lambda';
+import type {APIGatewayProxyResult} from 'aws-lambda';
 import {INTERFACES} from '../../dependencies/interfaces';
-import {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {LogEntryImpl} from '../logging/logEntryImpl';
 import {LoggerFactoryImpl} from '../logging/loggerFactoryImpl';
 

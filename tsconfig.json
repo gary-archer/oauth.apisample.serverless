@@ -7,6 +7,7 @@
     "moduleResolution": "Bundler",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
+    "verbatimModuleSyntax": true,
     "outDir": "dist",
     "sourceMap": true,
     "rootDir": "src",

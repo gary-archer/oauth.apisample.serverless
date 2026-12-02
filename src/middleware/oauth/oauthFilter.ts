@@ -1,6 +1,6 @@
 import {inject, injectable} from 'inversify';
 import {createHash} from 'crypto';
-import {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {ClaimsCache} from '../claims/claimsCache';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal';
 import {ExtraClaimsProvider} from '../claims/extraClaimsProvider';

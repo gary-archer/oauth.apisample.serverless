@@ -26,7 +26,7 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# Run rollup to build the API code in into a release bundle
+# Run rolldown to build the API code in into a release bundle
 #
 npm run build
 if [ $? -ne 0 ]; then

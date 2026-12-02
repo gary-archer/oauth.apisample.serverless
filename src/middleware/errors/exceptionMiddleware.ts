@@ -1,9 +1,9 @@
 import middy from '@middy/core';
-import {APIGatewayProxyResult} from 'aws-lambda';
-import {LoggingConfiguration} from '../../configuration/loggingConfiguration';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration';
+import type {APIGatewayProxyResult} from 'aws-lambda';
+import type {LoggingConfiguration} from '../../configuration/loggingConfiguration';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration';
 import {INTERFACES} from '../../dependencies/interfaces';
-import {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {ResponseWriter} from '../../utilities/responseWriter';
 import {ClientError} from '../errors/clientError';
 import {ErrorUtils} from '../errors/errorUtils';

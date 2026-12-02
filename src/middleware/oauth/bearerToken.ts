@@ -1,5 +1,5 @@
 import {ErrorFactory} from '../errors/errorFactory';
-import {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 
 /*
  * A simple class to read the access token from the request

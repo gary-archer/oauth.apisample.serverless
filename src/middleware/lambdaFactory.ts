@@ -1,10 +1,10 @@
 import middy from '@middy/core';
-import {APIGatewayProxyResult, Context} from 'aws-lambda';
+import type {APIGatewayProxyResult, Context} from 'aws-lambda';
 import {Container} from 'inversify';
 import fs from 'fs/promises';
-import {Configuration} from '../configuration/configuration';
+import type {Configuration} from '../configuration/configuration';
 import {CompositionRoot} from '../dependencies/compositionRoot';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayExtendedProxyEvent';
 import {ResponseWriter} from '../utilities/responseWriter';
 import {ChildContainerMiddleware} from './dependencies/childContainerMiddleware';
 import {CustomHeaderMiddleware} from './errors/customHeaderMiddleware';

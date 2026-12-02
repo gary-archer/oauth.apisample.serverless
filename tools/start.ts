@@ -48,19 +48,15 @@ server.stderr.on('data', (data: any) => {
 });
 
 /*
- * Run the rollup bundler in watch mode
+ * Run the rolldown bundler in watch mode
  */
-console.log('Starting rollup build ...');
-const rollup = spawn(
-    'rollup',
-    ['--config', 'build/rollup.config.ts', '--watch'],
+console.log('Starting rolldown build ...');
+const rolldown = spawn(
+    'rolldown',
+    ['--config', 'build/rolldown.config.ts', '--watch'],
     {
         stdio: 'inherit',
         shell: process.platform === 'win32',
-        env: {
-            ...process.env,
-            NODE_OPTIONS: '--import tsx',
-        },
     },
 );
 
@@ -68,7 +64,7 @@ const rollup = spawn(
  * Handle shutdown
  */
 function shutdown() {
-    rollup.kill();
+    rolldown.kill();
     server.kill();
     process.exit();
 }

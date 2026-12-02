@@ -1,15 +1,15 @@
-import {Context} from 'aws-lambda';
+import type {Context} from 'aws-lambda';
 import {randomUUID} from 'crypto';
 import {injectable} from 'inversify';
 import os from 'os';
-import {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {TextValidator} from '../../utilities/textValidator';
 import {ClientError} from '../errors/clientError';
 import {ServerError} from '../errors/serverError';
-import {IdentityLogData} from './identityLogData';
-import {LogEntry} from './logEntry';
+import type {IdentityLogData} from './identityLogData';
+import type {LogEntry} from './logEntry';
 import {LogEntryData} from './logEntryData';
-import {PerformanceBreakdown} from './performanceBreakdown';
+import type {PerformanceBreakdown} from './performanceBreakdown';
 
 /*
  * A log entry collects data during an API request and outputs it at the end

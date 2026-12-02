@@ -1,8 +1,8 @@
-import {APIGatewayProxyResult} from 'aws-lambda';
+import type {APIGatewayProxyResult} from 'aws-lambda';
 import 'reflect-metadata';
 import {ClaimsPrincipal} from '../middleware/claims/claimsPrincipal';
 import {LambdaFactory} from '../middleware/lambdaFactory';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayExtendedProxyEvent';
 import {ResponseWriter} from '../utilities/responseWriter';
 
 /*

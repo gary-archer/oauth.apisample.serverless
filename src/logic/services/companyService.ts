@@ -5,9 +5,9 @@ import {CustomClaimNames} from '../../middleware/claims/customClaimNames';
 import {ClientError} from '../../middleware/errors/clientError';
 import {ErrorCodes} from '../../middleware/errors/errorCodes';
 import {ErrorFactory} from '../../middleware/errors/errorFactory';
-import {Company} from '../entities/company';
+import type {Company} from '../entities/company';
 import {CompanyRepository} from '../repositories/companyRepository';
-import {CompanyTransactions} from '../entities/companyTransactions';
+import type {CompanyTransactions} from '../entities/companyTransactions';
 
 /*
  * The service class applies business authorization

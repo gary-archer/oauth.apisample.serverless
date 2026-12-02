@@ -1,9 +1,9 @@
-import {LoggingConfiguration} from '../../configuration/loggingConfiguration';
+import type {LoggingConfiguration} from '../../configuration/loggingConfiguration';
 import {ClientError} from '../errors/clientError';
 import {ErrorUtils} from '../errors/errorUtils';
 import {LogEntryImpl} from './logEntryImpl';
 import {Logger} from './logger';
-import {LoggerFactory} from './loggerFactory';
+import type {LoggerFactory} from './loggerFactory';
 
 /*
  * The logger factory implementation to manage winston and creating log entries

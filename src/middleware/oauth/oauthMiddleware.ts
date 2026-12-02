@@ -1,7 +1,7 @@
 import middy from '@middy/core';
-import {APIGatewayProxyResult} from 'aws-lambda';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration';
-import {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyResult} from 'aws-lambda';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration';
+import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal';
 import {ClaimsReader} from '../claims/claimsReader';
 import {ErrorCodes} from '../errors/errorCodes';

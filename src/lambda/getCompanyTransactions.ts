@@ -1,10 +1,10 @@
-import {APIGatewayProxyResult} from 'aws-lambda';
+import type {APIGatewayProxyResult} from 'aws-lambda';
 import 'reflect-metadata';
 import {CompanyService} from '../logic/services/companyService';
 import {ErrorCodes} from '../middleware/errors/errorCodes';
 import {ErrorFactory} from '../middleware/errors/errorFactory';
 import {LambdaFactory} from '../middleware/lambdaFactory';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayExtendedProxyEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayExtendedProxyEvent';
 import {ResponseWriter} from '../utilities/responseWriter';
 
 /*

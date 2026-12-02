@@ -1,5 +1,5 @@
 import {injectable} from 'inversify';
-import {JWTPayload} from 'jose';
+import type {JWTPayload} from 'jose';
 import {ExtraClaims} from './extraClaims';
 
 /*

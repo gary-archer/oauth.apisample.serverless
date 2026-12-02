@@ -1,4 +1,4 @@
-import {JWTPayload} from 'jose';
+import type {JWTPayload} from 'jose';
 import {ErrorUtils} from '../errors/errorUtils';
 
 /*

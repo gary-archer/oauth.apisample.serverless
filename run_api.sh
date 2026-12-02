@@ -33,7 +33,7 @@ fi
 export NODE_EXTRA_CA_CERTS='./certs/authsamples-dev.ca.crt'
 
 #
-# Run rollup in watch mode and serverless offline to receive HTTP requests
+# Build in watch mode and use serverless offline to receive HTTP requests
 #
 npm start
 if [ $? -ne 0 ]; then
