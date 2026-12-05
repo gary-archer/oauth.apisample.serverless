@@ -1,4 +1,4 @@
-import {ApiResponseMetrics} from './apiResponseMetrics.js';
+import type {ApiResponseMetrics} from './apiResponseMetrics.js';
 
 /*
  * Model a test API response as both data and metrics

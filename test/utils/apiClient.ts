@@ -1,7 +1,7 @@
 import {randomUUID} from 'crypto';
 import {ApiRequestOptions} from './apiRequestOptions.js';
-import {ApiResponse} from './apiResponse.js';
-import {ApiResponseMetrics} from './apiResponseMetrics.js';
+import type {ApiResponse} from './apiResponse.js';
+import type {ApiResponseMetrics} from './apiResponseMetrics.js';
 
 /*
  * A utility class to call the API in a parameterized manner

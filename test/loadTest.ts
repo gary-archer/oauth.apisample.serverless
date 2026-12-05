@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {ApiClient} from './utils/apiClient.js';
 import {ApiRequestOptions} from './utils/apiRequestOptions.js';
-import {ApiResponse} from './utils/apiResponse.js';
+import type {ApiResponse} from './utils/apiResponse.js';
 import {MockAuthorizationServer} from './utils/mockAuthorizationServer.js';
 import {MockTokenOptions} from './utils/mockTokenOptions.js';
 

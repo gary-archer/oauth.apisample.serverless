@@ -1,8 +1,8 @@
-import express, {Application, Request, Response} from 'express';
+import express, {type Application, type Request, type Response} from 'express';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import https from 'node:https';
-import {generateKeyPair, exportJWK, SignJWT, GenerateKeyPairResult, JWTPayload} from 'jose';
+import {generateKeyPair, exportJWK, SignJWT, type GenerateKeyPairResult, type JWTPayload} from 'jose';
 import {MockTokenOptions} from './mockTokenOptions.js';
 
 /*

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import {builtinModules} from 'module';
 import path from 'path';
-import {RolldownOptions} from 'rolldown';
+import type {RolldownOptions} from 'rolldown';
 
 // Set base values and use the watch flag to distinguish between development v production builds
 const isDevelopment = process.env.ROLLDOWN_WATCH === 'true';
