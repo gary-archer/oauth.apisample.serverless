@@ -1,6 +1,5 @@
 import fs from 'fs';
 import {builtinModules} from 'module';
-import path from 'path';
 import type {RolldownOptions} from 'rolldown';
 
 // Set base values and use the watch flag to distinguish between development v production builds
@@ -35,11 +34,8 @@ export default lambdaFilenames.map((filename: string) => {
             // Set the chunk name for this lambda
             entryFileNames: `${filename.replace('.ts', '')}.js`,
 
-            // Enable source maps and use correct paths to support debugging
+            // Enable source maps for debugging and decompiling exception stack traces
             sourcemap: true,
-            sourcemapPathTransform: (relativeSourcePath: string, sourcemapPath: string) => {
-                return path.resolve(path.dirname(sourcemapPath), relativeSourcePath);
-            },
         },
 
         // Avoid packaging built in modules
