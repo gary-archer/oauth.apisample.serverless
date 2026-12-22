@@ -36,11 +36,7 @@ export class LogEntryImpl implements LogEntry {
         this.data.performance.start();
 
         // Set the correlation id
-        let correlationId = this.getHeader(event, 'correlation-id');
-        if (correlationId) {
-            correlationId = TextValidator.sanitize(correlationId);
-        }
-        this.data.correlationId = correlationId ? correlationId : randomUUID();
+        this.calculateCorrelationId(event);
 
         // Get the operation name and set the performance threshold
         this.calculateOperationName(context);

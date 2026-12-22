@@ -3,11 +3,9 @@
  */
 export class Logger {
 
-    private readonly type: string;
     private readonly prettyPrint: boolean;
 
-    public constructor(type: string, prettyPrint: boolean) {
-        this.type = type;
+    public constructor(prettyPrint: boolean) {
         this.prettyPrint = prettyPrint;
     }
 

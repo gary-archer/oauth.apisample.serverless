@@ -33,13 +33,13 @@ export class LoggerFactoryImpl implements LoggerFactory {
         const requestLogConfig = configuration.loggers.find((l: any) => l.type === 'request');
         if (requestLogConfig) {
             this.performanceThresholdMilliseconds = requestLogConfig.performanceThresholdMilliseconds;
-            this.requestLogger = new Logger('request', requestLogConfig.prettyPrint);
+            this.requestLogger = new Logger(requestLogConfig.prettyPrint);
         }
 
         // Create the fixed audit logger
         const auditLogConfig = configuration.loggers.find((l: any) => l.type === 'audit');
         if (auditLogConfig) {
-            this.auditLogger = new Logger('audit', requestLogConfig.prettyPrint);
+            this.auditLogger = new Logger(requestLogConfig.prettyPrint);
         }
     }
 
