@@ -10,37 +10,20 @@ The Serverless OAuth secured Node.js API code sample:
 - The API takes control over OAuth claims-based authorization to enable security with good manageability.
 - The API uses JSON request logging and can use log aggregation, for the best supportability.
 
-## API Serves Frontend Clients
+### API Behaviors
 
-The API can run as part of an OAuth end-to-end setup, to serve my blog's UI code samples.\
+The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.\
 Running the API in this manner forces it to be consumer-focused to its clients:
 
-![SPA and API](./images/spa-and-api.jpg)
+![SPA and API](./images/spa-and-api.png)
 
-The AWS deployed API is the default API that the blog's final frontend code samples connect to:
+The API uses productive test-driven development and mocks the authorization server.  
+Tests send user-level access tokens to the API to verify all security conditions.  
 
-- [Final Single Page Application](https://github.com/gary-archer/oauth.websample.final)
-- [Final Desktop App](https://github.com/gary-archer/oauth.desktopsample.final)
-- [Final iOS App](https://github.com/gary-archer/oauth.mobilesample.ios)
-- [Final Android App](https://github.com/gary-archer/oauth.mobilesample.android)
+![Test Driven Development](./images/tests.png)
 
-## API Security is Testable
-
-The API's clients are UIs, which get user-level access tokens by running an OpenID Connect code flow.\
-To enable test-driven development, the API instead mocks the authorization server:
-
-![Local Lambda Tests](./images/tests.png)
-
-A basic load test fires batches of concurrent requests at the API.\
-This further verifies reliability and the correctness of API logs.
-
-![Load Test](./images/loadtest.png)
-
-### API is Supportable
-
-You can aggregate request logs and audit logs to Elasticsearch and run [Technical Support Queries](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-technical-support-analysis.mdx).
-
-![Support Queries](./images/support-queries.jpg)
+The API also writes structured JSON technical support and audit logs.  
+The logs include identity attributes from OAuth JWT access tokens.  
 
 ## Local Development Quick Start
 
