@@ -1,17 +1,18 @@
 #!/bin/bash
 
-###########################################################
-# A script to run the load test after configuring SSL trust
-###########################################################
+#################################################################
+# A script to run the load test to ensure no API concurrency bugs
+#################################################################
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 #
 # Tell Node.js to trust the development root CA
 #
-export NODE_EXTRA_CA_CERTS='./certs/authsamples-dev.ca.crt'
+export NODE_EXTRA_CA_CERTS="$(pwd)/certs/authsamples-dev.ca.crt"
 
 #
 # Run the load test
 #
-./node_modules/.bin/mocha ./test/loadTest.ts
+cd test
+npx vitest --run --reporter=minimal --disableConsoleIntercept ./loadTest.ts

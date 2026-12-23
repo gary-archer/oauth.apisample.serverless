@@ -47,7 +47,7 @@ export class MockAuthorizationServer {
         this.keysJson = JSON.stringify(keys);
 
         // Load certificate details
-        const pfxFile = await readFile('./certs/authsamples-dev.ssl.p12');
+        const pfxFile = await readFile('../certs/authsamples-dev.ssl.p12');
         const serverOptions = {
             pfx: pfxFile,
             passphrase: 'Password1',

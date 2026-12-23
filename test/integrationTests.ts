@@ -1,6 +1,7 @@
 import assert from 'assert';
 import {randomUUID} from 'crypto';
 import {generateKeyPair} from 'jose';
+import {afterAll, beforeAll, describe, it} from 'vitest';
 import {ApiClient} from './utils/apiClient.js';
 import {ApiRequestOptions} from './utils/apiRequestOptions.js';
 import {MockAuthorizationServer} from './utils/mockAuthorizationServer.js';
@@ -24,14 +25,14 @@ describe('OAuth API Tests', () => {
     /*
      * Start a mock authorization server during tests
      */
-    before(async () => {
+    beforeAll(async () => {
         await authorizationServer.start();
     });
 
     /*
      * Free resources when all tests have completed
      */
-    after(() => {
+    afterAll(() => {
         authorizationServer.stop();
     });
 
