@@ -17,7 +17,7 @@ export class ApiClient {
     public async getUserInfoClaims(options: ApiRequestOptions): Promise<ApiResponse> {
 
         options.setHttpMethod('GET');
-        options.setApiPath('/investments/userinfo');
+        options.setApiPath('/userinfo');
 
         const metrics = {
             operation: 'getUserInfoClaims',
@@ -29,7 +29,7 @@ export class ApiClient {
     public async getCompanyList(options: ApiRequestOptions): Promise<ApiResponse> {
 
         options.setHttpMethod('GET');
-        options.setApiPath('/investments/companies');
+        options.setApiPath('/companies');
 
         const metrics = {
             operation: 'getCompanyList',
@@ -41,7 +41,7 @@ export class ApiClient {
     public async getCompanyTransactions(options: ApiRequestOptions, companyId: number): Promise<ApiResponse> {
 
         options.setHttpMethod('GET');
-        options.setApiPath(`/investments/companies/${companyId}/transactions`);
+        options.setApiPath(`/companies/${companyId}/transactions`);
 
         const metrics = {
             operation: 'getCompanyTransactions',

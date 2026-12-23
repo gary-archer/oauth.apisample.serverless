@@ -12,8 +12,6 @@ const server = spawn(
         'serverless.yml',
         '--noPrependStageInUrl',
         '--noSponsor',
-        '--prefix',
-        'investments',
         '--reloadHandler',
         '--host',
         '0.0.0.0',
