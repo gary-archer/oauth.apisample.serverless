@@ -12,11 +12,11 @@ export class ClaimsCache {
     private readonly defaultTimeToLiveSeconds: number;
 
     /*
-     * Create the cache at application startup
+     * Create the cache at application startup and give items a default time to live of 15 minutes
      */
-    public constructor(timeToLiveMinutes: number) {
+    public constructor() {
 
-        this.defaultTimeToLiveSeconds = timeToLiveMinutes * 60;
+        this.defaultTimeToLiveSeconds = 15 * 60;
         this.cache = new NodeCache({
             stdTTL: this.defaultTimeToLiveSeconds,
         });

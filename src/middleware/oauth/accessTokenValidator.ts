@@ -83,7 +83,7 @@ export class AccessTokenValidator {
 
         return {
             userId: ClaimsReader.getStringClaim(claims, 'sub', false),
-            delegationId: ClaimsReader.getStringClaim(claims, this.configuration.delegationIdClaimName, false),
+            delegationId: ClaimsReader.getSessionId(claims),
             clientId: ClaimsReader.getStringClaim(claims, 'client_id', false),
             scope: ClaimsReader.getStringClaim(claims, 'scope', false),
             claims: {
