@@ -79,7 +79,7 @@ export class MockAuthorizationServer {
             iss: options.issuer,
             aud: options.audience,
             scope: options.scope,
-            delegation_id: options.delegationId,
+            delegation_id: options.sessionId,
             client_id: 'TestClient',
             sub: options.subject,
             manager_id: options.managerId,

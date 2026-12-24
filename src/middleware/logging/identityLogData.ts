@@ -6,8 +6,8 @@ export interface IdentityLogData {
     // A stable anonymous identifier for the user
     userId: string;
 
-    // The delegation ID
-    delegationId: string;
+    // The session ID
+    sessionId: string;
 
     // The client ID or name
     clientId: string;

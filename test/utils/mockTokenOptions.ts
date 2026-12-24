@@ -3,21 +3,26 @@
  */
 export class MockTokenOptions {
 
-    public issuer = 'https://login.authsamples-dev.com';
+    public issuer: string;
+    public audience: string;
+    public scope: string;
+    public role: string;
+    public expiryTime: number;
+    public subject: string;
+    public managerId: string;
+    public sessionId: string;
 
-    public audience = 'api.authsamples.com';
+    public constructor(sessionId: string) {
 
-    public scope = 'openid profile investments';
-
-    public role = '';
-
-    public expiryTime = Date.now() + (15 * 60 * 1000);
-
-    public subject = '';
-
-    public managerId = '';
-
-    public delegationId = '';
+        this.issuer = 'https://login.authsamples-dev.com';
+        this.audience = 'api.authsamples.com';
+        this.scope = 'openid profile investments';
+        this.role = '';
+        this.expiryTime = Date.now() + (15 * 60 * 1000);
+        this.subject = '';
+        this.managerId = '';
+        this.sessionId = sessionId;
+    }
 
     /*
      * Test with the user identities for the standard user

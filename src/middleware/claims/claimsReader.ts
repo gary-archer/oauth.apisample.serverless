@@ -27,9 +27,16 @@ export class ClaimsReader {
      * All API requests after a user authenticates use written to API logs with the same session ID
      */
     public static getSessionId(data: JWTPayload): string {
-        
-        return ClaimsReader.getStringClaim(data, 'delegationId', false) ||
-               ClaimsReader.getStringClaim(data, 'sid', false) ||
-               '';
+
+        const claimNames = ['delegation_id', 'delegationId', 'sid'];
+        for (const claimName of claimNames) {
+
+            const result = ClaimsReader.getStringClaim(data, claimName, false);
+            if (result) {
+                return result;
+            }
+        }
+
+        return '';
     }
 }

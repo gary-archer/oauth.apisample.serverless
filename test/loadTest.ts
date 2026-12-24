@@ -20,7 +20,7 @@ describe('Load Test', () => {
     const apiClient = new ApiClient(apiBaseUrl);
 
     // Create a delegation ID to represent the load test session
-    const delegationId = randomUUID();
+    const sessionId = randomUUID();
 
     // Initialize counts
     const numApiRequests = 100;
@@ -50,7 +50,7 @@ describe('Load Test', () => {
     it('Makes a volume of requests with the expected error count', async () => {
 
         // Get some access tokens to send to the API
-        const startMessage = `Load test session ${delegationId} starting at ${new Date().toISOString()}\n`;
+        const startMessage = `Load test session ${sessionId} starting at ${new Date().toISOString()}\n`;
         outputMessage(colorBlue, startMessage);
         const accessTokens = await getAccessTokens();
 
@@ -74,7 +74,7 @@ describe('Load Test', () => {
         // Report a summary of results
         const endTime = process.hrtime(startTime);
         const millisecondsTaken = Math.floor((endTime[0] * 1000000000 + endTime[1]) / 1000000);
-        const endMessage = `Load test session ${delegationId} completed in ${millisecondsTaken} milliseconds`;
+        const endMessage = `Load test session ${sessionId} completed in ${millisecondsTaken} milliseconds`;
         const errorStats = `${errorCount} errors from ${totalCount} requests`;
         outputMessage(colorBlue, `\n${endMessage}: (${errorStats})`);
 
@@ -92,9 +92,8 @@ describe('Load Test', () => {
         const accessTokens: string[] = [];
         for (let index = 0; index < 5; index++) {
 
-            const jwtOptions = new MockTokenOptions();
+            const jwtOptions = new MockTokenOptions(sessionId);
             jwtOptions.useStandardUser();
-            jwtOptions.delegationId = delegationId;
             const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
             accessTokens.push(accessToken);
         }

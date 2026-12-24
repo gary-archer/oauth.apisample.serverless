@@ -20,7 +20,7 @@ describe('OAuth API Tests', () => {
     const apiClient = new ApiClient(apiBaseUrl);
 
     // Create a mock delegation ID for testing
-    const delegationId = randomUUID();
+    const sessionId = randomUUID();
 
     /*
      * Start a mock authorization server during tests
@@ -56,9 +56,8 @@ describe('OAuth API Tests', () => {
     it('Call API returns 401 for an expired JWT', async () => {
 
         // Get an access token for the end user of this test
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         jwtOptions.expiryTime = Date.now() / 1000 - (60 * 1000);
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
@@ -77,9 +76,8 @@ describe('OAuth API Tests', () => {
     it('Call API returns 401 for invalid issuer', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         jwtOptions.issuer = 'https://otherissuer.com';
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
@@ -98,9 +96,8 @@ describe('OAuth API Tests', () => {
     it('Call API returns 401 for invalid audience', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         jwtOptions.audience = 'api.other.com';
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
@@ -119,9 +116,8 @@ describe('OAuth API Tests', () => {
     it('Call API returns 401 for invalid signature', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         const maliciousKeypair = await generateKeyPair('ES256');
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions, maliciousKeypair);
 
@@ -140,9 +136,8 @@ describe('OAuth API Tests', () => {
     it('Call API returns 403 for invalid scope', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         jwtOptions.scope = 'openid profile';
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
@@ -161,9 +156,8 @@ describe('OAuth API Tests', () => {
     it('Call API returns supportable 500 error for error rehearsal request', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call a valid API operation but pass a custom header to cause an API exception
@@ -182,9 +176,8 @@ describe('OAuth API Tests', () => {
     it('Get user info returns a single region for the standard user', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API
@@ -202,9 +195,8 @@ describe('OAuth API Tests', () => {
     it('Get user info returns all regions for the admin user', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useAdminUser();
-        jwtOptions.delegationId = delegationId;
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API
@@ -222,9 +214,8 @@ describe('OAuth API Tests', () => {
     it('Get companies list returns 2 items for the standard user', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API
@@ -242,9 +233,8 @@ describe('OAuth API Tests', () => {
     it('Get companies list returns all items for the admin user', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useAdminUser();
-        jwtOptions.delegationId = delegationId;
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API
@@ -262,9 +252,8 @@ describe('OAuth API Tests', () => {
     it('Get transactions is allowed for companies that match the regions claim', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API
@@ -282,9 +271,8 @@ describe('OAuth API Tests', () => {
     it('Get transactions returns 404 for companies that do not match the regions claim', async () => {
 
         // Set the access token values
-        const jwtOptions = new MockTokenOptions();
+        const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.delegationId = delegationId;
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API
