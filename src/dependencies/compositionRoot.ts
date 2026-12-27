@@ -5,8 +5,8 @@ import {INTERFACES} from '../dependencies/interfaces';
 import {CompanyRepository} from '../logic/repositories/companyRepository';
 import {CompanyService} from '../logic/services/companyService';
 import {UserRepository} from '../logic/repositories/userRepository';
-import {ClaimsCache} from '../middleware/claims/claimsCache';
-import {ExtraClaimsProvider} from '../middleware/claims/extraClaimsProvider';
+import {AuthorizationCache} from '../middleware/claims/authorizationCache';
+import {ExtraAuthorizationDataProvider} from '../middleware/claims/extraAuthorizationDataProvider';
 import {AccessTokenValidator} from '../middleware/oauth/accessTokenValidator';
 import {JwksRetriever} from '../middleware/oauth/jwksRetriever';
 import {OAuthFilter} from '../middleware/oauth/oauthFilter';
@@ -72,17 +72,17 @@ export class CompositionRoot {
     }
 
     /*
-     * Register injectable items used for claims processing
+     * Register claims related depencencies
      */
     private registerClaimsDependencies() {
 
-        // Register the singleton cache
-        const claimsCache = new ClaimsCache();
-        this.parentContainer.bind(ClaimsCache)
-            .toConstantValue(claimsCache);
+        // Register the authorization cache for secondary values
+        const cache = new AuthorizationCache();
+        this.parentContainer.bind(AuthorizationCache)
+            .toConstantValue(cache);
 
-        // Register the extra claims provider
-        this.parentContainer.bind(ExtraClaimsProvider)
+        // Register the extra authorization data provider
+        this.parentContainer.bind(ExtraAuthorizationDataProvider)
             .toSelf().inTransientScope();
     }
 

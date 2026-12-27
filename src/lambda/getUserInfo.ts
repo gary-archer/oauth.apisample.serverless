@@ -13,8 +13,8 @@ const baseHandler = async (event: APIGatewayProxyExtendedEvent): Promise<APIGate
     // Return product specific user info from the API to clients
     const claims = event.container.get(ClaimsPrincipal);
     const userInfo = {
-        title: claims.getExtra().title,
-        regions: claims.getExtra().regions,
+        title: claims.getExtraData().title,
+        regions: claims.getExtraData().regions,
     };
 
     return ResponseWriter.successResponse(200, userInfo);

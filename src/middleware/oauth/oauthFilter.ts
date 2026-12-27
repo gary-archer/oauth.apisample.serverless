@@ -1,9 +1,9 @@
 import {inject, injectable} from 'inversify';
 import {createHash} from 'crypto';
 import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
-import {ClaimsCache} from '../claims/claimsCache';
+import {AuthorizationCache} from '../claims/authorizationCache';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal';
-import {ExtraClaimsProvider} from '../claims/extraClaimsProvider';
+import {ExtraAuthorizationDataProvider} from '../claims/extraAuthorizationDataProvider';
 import {AccessTokenValidator} from './accessTokenValidator';
 import {BearerToken} from './bearerToken';
 
@@ -13,45 +13,43 @@ import {BearerToken} from './bearerToken';
 @injectable()
 export class OAuthFilter {
 
-    private readonly cache: ClaimsCache;
+    private readonly cache: AuthorizationCache;
     private readonly accessTokenValidator: AccessTokenValidator;
-    private readonly extraClaimsProvider: ExtraClaimsProvider;
+    private readonly authorizationDataProvider: ExtraAuthorizationDataProvider;
 
     public constructor(
-        @inject(ClaimsCache) cache: ClaimsCache,
+        @inject(AuthorizationCache) cache: AuthorizationCache,
         @inject(AccessTokenValidator) accessTokenValidator: AccessTokenValidator,
-        @inject(ExtraClaimsProvider) extraClaimsProvider: ExtraClaimsProvider) {
+        @inject(ExtraAuthorizationDataProvider) authorizationDataProvider: ExtraAuthorizationDataProvider) {
 
         this.cache = cache;
         this.accessTokenValidator = accessTokenValidator;
-        this.extraClaimsProvider = extraClaimsProvider;
+        this.authorizationDataProvider = authorizationDataProvider;
     }
 
     /*
-     * Do the token validation and claims lookup
+     * Do the token validation and look up extra authorization values
      */
     public async execute(event: APIGatewayProxyExtendedEvent): Promise<ClaimsPrincipal> {
 
         // First get the access token from the incoming request
         const accessToken = BearerToken.read(event);
 
-        // On every lambda HTTP request we validate the JWT, in a zero trust mannerExtraClaims
+        // On every lambda HTTP request we validate the JWT, in a zero trust manner
         const jwtClaims = await this.accessTokenValidator.execute(accessToken);
 
-        // If cached results already exist for this token then return them immediately
+        // Look up cached authorization values
         const accessTokenHash = createHash('sha256').update(accessToken).digest('hex');
-        let extraClaims = this.cache.getItem(accessTokenHash);
-        if (extraClaims) {
-            return new ClaimsPrincipal(jwtClaims, extraClaims);
+        let extraData = this.cache.getUserAttributes(accessTokenHash);
+        if (extraData) {
+            return new ClaimsPrincipal(jwtClaims, extraData);
         }
 
-        // Look up extra claims not in the JWT access token when it is first received
-        extraClaims = await this.extraClaimsProvider.lookupExtraClaims(jwtClaims, event);
+        // On the first request with a particular access token, look up extra authorization values
+        extraData = await this.authorizationDataProvider.get(jwtClaims, event);
+        this.cache.setUserAttributes(accessTokenHash, extraData, jwtClaims.exp || 0);
 
-        // Cache the extra claims for subsequent requests with the same access token
-        this.cache.setItem(accessTokenHash, extraClaims, jwtClaims.exp || 0);
-
-        // Return the final claims
-        return new ClaimsPrincipal(jwtClaims, extraClaims);
+        // Return a useful claims principal for the API's authorization logic
+        return new ClaimsPrincipal(jwtClaims, extraData);
     }
 }

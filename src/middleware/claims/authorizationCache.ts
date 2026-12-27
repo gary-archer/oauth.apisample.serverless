@@ -1,12 +1,12 @@
 import {injectable} from 'inversify';
 import NodeCache from 'node-cache';
-import {ExtraClaims} from './extraClaims';
+import {ExtraAuthorizationData} from './extraAuthorizationData';
 
 /*
- * A singleton memory cache for extra authorization values
+ * An in memory cache for extra authorization values, e.g. from secondary user records
  */
 @injectable()
-export class ClaimsCache {
+export class AuthorizationCache {
 
     private readonly cache: NodeCache;
     private readonly defaultTimeToLiveSeconds: number;
@@ -25,7 +25,7 @@ export class ClaimsCache {
     /*
      * Add an item to the cache and do not exceed the token's expiry or the configured time to live
      */
-    public setItem(accessTokenHash: string, claims: ExtraClaims, exp: number): void {
+    public setUserAttributes(accessTokenHash: string, data: ExtraAuthorizationData, exp: number): void {
 
         const epochSeconds = Math.floor((new Date().getTime()) / 1000);
         let secondsToCache = exp - epochSeconds;
@@ -35,21 +35,21 @@ export class ClaimsCache {
                 secondsToCache = this.defaultTimeToLiveSeconds;
             }
 
-            this.cache.set(accessTokenHash, claims, secondsToCache);
+            this.cache.set(accessTokenHash, data, secondsToCache);
         }
     }
 
     /*
      * Get an item from the cache for this token's hash, or return null if not found
      */
-    public getItem(accessTokenHash: string): ExtraClaims | null  {
+    public getUserAttributes(accessTokenHash: string): ExtraAuthorizationData | null  {
 
-        const claims = this.cache.get<ExtraClaims>(accessTokenHash);
-        if (!claims) {
+        const data = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
+        if (!data) {
 
             return null;
         }
 
-        return claims;
+        return data;
     }
 }

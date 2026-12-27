@@ -71,7 +71,7 @@ export class CompanyService {
         }
 
         // Apply a business rule that links the user's regions to the region of a company resource
-        const found = this.claims.getExtra().regions.find((c) => c === company.region);
+        const found = this.claims.getExtraData().regions.find((c) => c === company.region);
         return !!found;
     }
 
