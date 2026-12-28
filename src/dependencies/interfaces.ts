@@ -1,7 +1,7 @@
 /*
  * Injectable interfaces must use a symbol, due to JavaScript type erasure
  */
-export const INTERFACES = {
+export const Interfaces = {
     LogEntry: Symbol.for('LogEntry'),
     OAuthConfiguration: Symbol.for('OAuthConfiguration'),
 };

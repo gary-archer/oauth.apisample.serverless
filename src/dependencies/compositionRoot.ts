@@ -1,7 +1,7 @@
 import {Container} from 'inversify';
 import type {Configuration} from '../configuration/configuration';
 import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
-import {INTERFACES} from '../dependencies/interfaces';
+import {Interfaces} from '../dependencies/interfaces';
 import {CompanyRepository} from '../logic/repositories/companyRepository';
 import {CompanyService} from '../logic/services/companyService';
 import {UserRepository} from '../logic/repositories/userRepository';
@@ -52,7 +52,7 @@ export class CompositionRoot {
     private registerOAuthDependencies() {
 
         // Make the configuration injectable
-        this.parentContainer.bind<OAuthConfiguration>(INTERFACES.OAuthConfiguration)
+        this.parentContainer.bind<OAuthConfiguration>(Interfaces.OAuthConfiguration)
             .toConstantValue(this.configuration.oauth);
 
         // Register an object to validate JWT access tokens

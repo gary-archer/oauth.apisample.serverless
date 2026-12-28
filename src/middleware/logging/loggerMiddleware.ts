@@ -1,6 +1,6 @@
 import middy from '@middy/core';
 import type {APIGatewayProxyResult} from 'aws-lambda';
-import {INTERFACES} from '../../dependencies/interfaces';
+import {Interfaces} from '../../dependencies/interfaces';
 import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {LogEntryImpl} from '../logging/logEntryImpl';
 import {LoggerFactoryImpl} from '../logging/loggerFactoryImpl';
@@ -26,7 +26,7 @@ export class LoggerMiddleware implements middy.MiddlewareObj<APIGatewayProxyExte
         const logEntry = this.loggerFactory.createLogEntry();
 
         // Bind it to the container
-        request.event.container.bind<LogEntryImpl>(INTERFACES.LogEntry).toConstantValue(logEntry);
+        request.event.container.bind<LogEntryImpl>(Interfaces.LogEntry).toConstantValue(logEntry);
 
         // Start request logging
         logEntry.start(request.event, request.context);
@@ -38,7 +38,7 @@ export class LoggerMiddleware implements middy.MiddlewareObj<APIGatewayProxyExte
     public after(request: middy.Request<APIGatewayProxyExtendedEvent, APIGatewayProxyResult>): void {
 
         // Get the log entry for this request
-        const logEntry = request.event.container.get<LogEntryImpl>(INTERFACES.LogEntry);
+        const logEntry = request.event.container.get<LogEntryImpl>(Interfaces.LogEntry);
 
         // End logging
         if (request.response && request.response.statusCode) {

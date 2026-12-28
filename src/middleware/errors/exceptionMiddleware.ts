@@ -2,7 +2,7 @@ import middy from '@middy/core';
 import type {APIGatewayProxyResult} from 'aws-lambda';
 import type {LoggingConfiguration} from '../../configuration/loggingConfiguration';
 import type {OAuthConfiguration} from '../../configuration/oauthConfiguration';
-import {INTERFACES} from '../../dependencies/interfaces';
+import {Interfaces} from '../../dependencies/interfaces';
 import type {APIGatewayProxyExtendedEvent} from '../../utilities/apiGatewayExtendedProxyEvent';
 import {ResponseWriter} from '../../utilities/responseWriter';
 import {ClientError} from '../errors/clientError';
@@ -38,7 +38,7 @@ export class ExceptionMiddleware implements
     public onError(request: middy.Request<APIGatewayProxyExtendedEvent, APIGatewayProxyResult>): void {
 
         // Get the log entry
-        const logEntry = request.event.container.get<LogEntryImpl>(INTERFACES.LogEntry);
+        const logEntry = request.event.container.get<LogEntryImpl>(Interfaces.LogEntry);
 
         // Get the error into a known object
         const error = ErrorUtils.fromException(request.error);
