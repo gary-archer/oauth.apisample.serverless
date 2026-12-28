@@ -42,7 +42,6 @@ export class CompositionRoot {
     public register(): CompositionRoot {
 
         this.registerOAuthDependencies();
-        this.registerClaimsDependencies();
         this.registerApplicationDependencies();
         return this;
     }
@@ -68,14 +67,6 @@ export class CompositionRoot {
         this.parentContainer.bind(JwksRetriever)
             .toConstantValue(new JwksRetriever(this.configuration.oauth));
 
-        return this;
-    }
-
-    /*
-     * Register claims related depencencies
-     */
-    private registerClaimsDependencies() {
-
         // Register the authorization cache for secondary values
         const cache = new AuthorizationCache();
         this.parentContainer.bind(AuthorizationCache)
@@ -84,6 +75,8 @@ export class CompositionRoot {
         // Register the extra authorization data provider
         this.parentContainer.bind(ExtraAuthorizationDataProvider)
             .toSelf().inTransientScope();
+
+        return this;
     }
 
     /*
