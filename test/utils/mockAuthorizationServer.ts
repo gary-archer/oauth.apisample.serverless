@@ -1,7 +1,6 @@
 import express, {type Application, type Request, type Response} from 'express';
 import {randomUUID} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
-import https from 'node:https';
+import http from 'node:http';
 import {generateKeyPair, exportJWK, SignJWT, type GenerateKeyPairResult, type JWTPayload} from 'jose';
 import {MockTokenOptions} from './mockTokenOptions.js';
 
@@ -11,7 +10,7 @@ import {MockTokenOptions} from './mockTokenOptions.js';
 export class MockAuthorizationServer {
 
     private application: Application;
-    private httpsServer: https.Server | null;
+    private httpServer: http.Server | null;
     private readonly algorithm: string;
     private keypair!: GenerateKeyPairResult;
     private keyId: string;
@@ -20,7 +19,7 @@ export class MockAuthorizationServer {
     public constructor() {
 
         this.application = express();
-        this.httpsServer = null;
+        this.httpServer = null;
         this.algorithm = 'ES256';
         this.keyId = randomUUID();
         this.keysJson = '';
@@ -46,24 +45,17 @@ export class MockAuthorizationServer {
         };
         this.keysJson = JSON.stringify(keys);
 
-        // Load certificate details
-        const pfxFile = await readFile('../certs/authsamples-dev.ssl.p12');
-        const serverOptions = {
-            pfx: pfxFile,
-            passphrase: 'Password1',
-        };
-
-        // Start listening over HTTPS
+        // Start listening on port 8001, which the API gateway exposes at https://login.authsamples-dev.com:444
         this.application.get('/.well-known/jwks.json', this.getJwks);
-        this.httpsServer = https.createServer(serverOptions, this.application);
-        this.httpsServer.listen(447);
+        this.httpServer = http.createServer(this.application);
+        this.httpServer.listen(8001);
     }
 
     /*
      * Free resources at the end of the test run
      */
     public stop(): void {
-        this.httpsServer?.close();
+        this.httpServer?.close();
     }
 
     /*

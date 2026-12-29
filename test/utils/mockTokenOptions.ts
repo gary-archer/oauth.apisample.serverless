@@ -15,7 +15,7 @@ export class MockTokenOptions {
     public constructor(sessionId: string) {
 
         this.issuer = 'https://login.authsamples-dev.com';
-        this.audience = 'api.authsamples.com';
+        this.audience = 'https://api.authsamples.com';
         this.scope = 'openid profile investments';
         this.role = '';
         this.expiryTime = Date.now() + (15 * 60 * 1000);

@@ -16,7 +16,7 @@ describe('Load Test', () => {
     const authorizationServer = new MockAuthorizationServer();
 
     // Create the API client
-    const apiBaseUrl = 'https://api.authsamples-dev.com:446';
+    const apiBaseUrl = 'https://api.authsamples-dev.com:444/investments';
     const apiClient = new ApiClient(apiBaseUrl);
 
     // Create a delegation ID to represent the load test session

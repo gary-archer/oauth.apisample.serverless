@@ -16,7 +16,7 @@ describe('OAuth API Tests', () => {
     const authorizationServer = new MockAuthorizationServer();
 
     // Create the API client
-    const apiBaseUrl = 'https://api.authsamples-dev.com:446';
+    const apiBaseUrl = 'https://api.authsamples-dev.com:444/investments';
     const apiClient = new ApiClient(apiBaseUrl);
 
     // Create a mock delegation ID for testing
@@ -98,7 +98,7 @@ describe('OAuth API Tests', () => {
         // Set the access token values
         const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.audience = 'api.other.com';
+        jwtOptions.audience = 'https://api.other.com';
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API

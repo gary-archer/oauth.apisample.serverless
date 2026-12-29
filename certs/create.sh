@@ -7,9 +7,10 @@
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 #
-# Do nothing if the required local files exist
+# Do nothing if the local file exists
 #
-if [ -f './authsamples-dev.ssl.p12' ] && [ -f './cert.pem' ] && [ -f './key.pem' ]; then
+CERT_PATH='./authsamples-dev.ssl.p12'
+if [ -f "$CERT_PATH" ]; then
   exit 0
 fi
 
@@ -29,20 +30,20 @@ fi
 #
 # If certificates already exist for another code sample, copy them to the local folder
 #
+ROOT_CA_PATH="$SECRETS_FOLDER/authsamples-dev.ca.crt"
 KEY_PATH="$SECRETS_FOLDER/authsamples-dev.ssl.key"
 CERT_PATH="$SECRETS_FOLDER/authsamples-dev.ssl.crt"
 P12_PATH="$SECRETS_FOLDER/authsamples-dev.ssl.p12"
-ROOT_CA_PATH="$SECRETS_FOLDER/authsamples-dev.ca.crt"
-if [ -f "$KEY_PATH" ] && [ -f "$CERT_PATH" ] && [ -f "$P12_PATH" ] && [ -f "$ROOT_CA_PATH" ]; then
-  cp "$KEY_PATH" ./key.pem
-  cp "$CERT_PATH" ./cert.pem
-  cp "$P12_PATH" .
+if [ -f "$ROOT_CA_PATH" ] && [ -f "$KEY_PATH" ] && [ -f "$CERT_PATH" ] && [ -f "$P12_PATH" ]; then
   cp "$ROOT_CA_PATH" .
+  cp "$KEY_PATH" .
+  cp "$CERT_PATH" .
+  cp "$P12_PATH" .
   exit 0
 fi
 
 #
-# Otherwise, create the certs in this folder
+# Create the certs in this folder
 #
 ./makecerts.sh
 if [ $? -ne 0 ]; then
@@ -50,6 +51,6 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# Then copy certificate files to the secrets folder, to avoid recreation for other code samples
+# Copy certificate files to the secrets folder to avoid recreation for other code samples
 #
 cp authsamples-dev* "$SECRETS_FOLDER"
