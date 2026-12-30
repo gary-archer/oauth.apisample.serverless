@@ -20,9 +20,14 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# First run the API gateway
+# Run the API gateway unless we are already running a token handler
 #
-./gateway/start.sh
+if [ "$(docker compose ls | grep tokenhandler)" == '' ]; then
+  ./gateway/start.sh
+  if [ $? -ne 0 ]; then
+    exit 1
+  fi
+fi
 
 #
 # Call a shared script to do the work
