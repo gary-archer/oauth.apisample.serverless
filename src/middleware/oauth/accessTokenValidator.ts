@@ -56,7 +56,7 @@ export class AccessTokenValidator {
         } catch (e: any) {
 
             // Backend errors return a 500 status
-            if (e?.cause?.code || e.code === 'ERR_JOSE_GENERIC') {
+            if (e.cause?.code === 'ENOTFOUND' || e.code === 'ERR_JOSE_GENERIC') {
                 throw ErrorUtils.fromSigningKeyDownloadError(e, this.configuration.jwksEndpoint);
             }
 
