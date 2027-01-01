@@ -87,6 +87,14 @@ Then run integration tests and a load test:
 ./load_test.sh
 ```
 
+### Free Resources
+
+Run the following script to free resources after testing:
+
+```bash
+./teardown.sh
+```
+
 ## Programming Languages
 
 * The API uses Node.js, TypeScript and the Serverless framework.
