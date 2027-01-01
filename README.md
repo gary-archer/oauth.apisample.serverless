@@ -6,13 +6,12 @@
  
 The Serverless OAuth secured Node.js API code sample:
 
-- The API users a zero trust approach and does its own JWT access token validation.
-- The API takes control over OAuth claims-based authorization to enable security with good manageability.
-- The API uses JSON request logging and can use log aggregation, for the best supportability.
+- The API takes finer control over claims-based authorization to enable security with good manageability.
+- The API uses structured logging and log aggregation, for the best supportability.
 
 ### API Behaviors
 
-The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.\
+The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.  
 Running the API in this manner forces it to be consumer-focused to its clients:
 
 ![SPA and API](./images/spa-and-api.png)
@@ -28,7 +27,7 @@ The logs include identity attributes from OAuth JWT access tokens.
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.  
+The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-domain-setup.mdx) on a local computer.  
 
 ### Prerequisites
 
@@ -63,12 +62,15 @@ Some clients may need to configure [HTTPS Trust](https://github.com/gary-archer/
 
 ### Run the Code
 
-Then run the API using Serverless Offline as an HTTP host, which does not require admin permissions.  
-The script also runs an API gateway that exposes the API at *https://api.authsamples-dev.com:444/investments*.  
+Run the API in Serverless Offline on port 8000 for development:
 
 ```bash
 ./start.sh
 ```
+
+The script also runs an Apache APISIX API gateway that exposes the API at an HTTPS public URL:
+
+- *https://api.authsamples-dev.com:444/investments*.  
 
 ### Test the API
 
@@ -85,21 +87,20 @@ Then run integration tests and a load test:
 ./load_test.sh
 ```
 
-## Further Information
-
-* See the [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) for further information on the API's desired behaviour.
-* See the [Serverless API Overview](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/serverless-api-overview.mdx) for further details on the API development and deployment details.
-
 ## Programming Languages
 
 * The API uses Node.js, TypeScript and the Serverless framework.
 
-## Infrastructure
+## Further Information
 
-* The [jose](https://github.com/panva/jose) library manages in-memory JWT validation.
-* AWS Route 53 provides custom hosting domains.
-* AWS Certificate Manager issues and auto-renews the API's SSL certificate.
-* AWS Cognito is the API's default authorization server.
-* Apache APISIX exposes the API at an HTTPS URL during development.
+- The [Serverless API](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/serverless-api-overview.mdx) posts explain the setup and OAuth integration.  
+- The [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) post provides details on reliability behaviors.
+
+## Cloud Infrastructure
+
+I deploy the API to AWS to use low cost hosting and enable any blog reader to run frontend OAuth code samples:
+
+- Route 53 provides the DNS hostname for https://api.authsamples.com.
 * The AWS API Gateway provides the internet API entry point.
-* The API outputs logs to CloudWatch and they could be shipped to a log aggregation system.
+- Certificate Manager issues and auto renews the API's SSL certificate.
+* The API writes immediate logs to CloudWatch.
