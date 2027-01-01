@@ -20,7 +20,7 @@ export class MockAuthorizationServer {
 
         this.application = express();
         this.httpServer = null;
-        this.algorithm = 'ES256';
+        this.algorithm = 'ES384';
         this.keyId = randomUUID();
         this.keysJson = '';
         this.getJwks = this.getJwks.bind(this);

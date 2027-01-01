@@ -118,7 +118,7 @@ describe('OAuth API Tests', () => {
         // Set the access token values
         const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        const maliciousKeypair = await generateKeyPair('ES256');
+        const maliciousKeypair = await generateKeyPair('ES384');
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions, maliciousKeypair);
 
         // Call the API
