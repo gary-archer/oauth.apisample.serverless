@@ -14,7 +14,7 @@ export class MockTokenOptions {
 
     public constructor(sessionId: string) {
 
-        this.issuer = 'https://login.authsamples-dev.com';
+        this.issuer = 'https://login.authsamples-dev.com:444';
         this.audience = 'https://api.authsamples.com';
         this.scope = 'openid profile investments';
         this.role = '';

@@ -14,7 +14,7 @@
         ]
     },
     "oauth": {
-        "issuer":               "https://login.authsamples-dev.com",
+        "issuer":               "https://login.authsamples-dev.com:444",
         "audience":             "https://api.authsamples.com",
         "algorithm":            "ES384",
         "scope":                "investments",
