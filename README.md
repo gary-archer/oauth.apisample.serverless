@@ -99,11 +99,6 @@ Run the following script to free resources after testing:
 
 * The API uses Node.js, TypeScript and the Serverless framework.
 
-## Further Information
-
-- The [Serverless API](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/serverless-api-overview.mdx) posts explain the setup and OAuth integration.  
-- The [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) post provides details on reliability behaviors.
-
 ## Cloud Infrastructure
 
 I deploy the API to AWS to use low cost hosting and enable any blog reader to run frontend OAuth code samples:
@@ -112,3 +107,8 @@ I deploy the API to AWS to use low cost hosting and enable any blog reader to ru
 * The AWS API Gateway provides the internet API entry point.
 - Certificate Manager issues and auto renews the API's SSL certificate.
 * The API writes immediate logs to CloudWatch.
+
+## Further Information
+
+- The [Serverless API](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/serverless-api-overview.mdx) posts explain the setup and OAuth integration.  
+- The [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) post provides details on reliability behaviors.
